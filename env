@@ -1,0 +1,7 @@
+DB_USER=postgres
+DB_HOST=vps-7154040e.vps.ovh.net
+DB_NAME=myedisac
+DB_PASSWORD=Nestore/001
+DB_PORT=5432
+DATA_PATH=/var/archives/myedisac/data/
+PORT=8283
