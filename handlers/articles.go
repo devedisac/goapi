@@ -41,19 +41,19 @@ func (h *ArticlesHandler) GetArticlesDeep(c *gin.Context) {
 	monStock := c.Query("monStock")
 
 	// Lire les fichiers JSON
-	stock, err := readJSONFile("stock.json")
+	stock, err := readJSONFile("/var/archives/myedisac/data/stock.json")
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Erreur lors de la lecture de stock.json: " + err.Error()})
 		return
 	}
 
-	repart, err := readJSONFile("repart.json")
+	repart, err := readJSONFile("/var/archives/myedisac/data/repart.json")
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Erreur lors de la lecture de repart.json: " + err.Error()})
 		return
 	}
 
-	prixPromo, err := readJSONFile("prixPromo.json")
+	prixPromo, err := readJSONFile("/var/archives/myedisac/data/prixPromo.json")
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Erreur lors de la lecture de prixPromo.json: " + err.Error()})
 		return
@@ -302,7 +302,7 @@ func getVolumeValue(vol sql.NullString) interface{} {
 func readJSONFile(filename string) (map[string]interface{}, error) {
 	dataPath := os.Getenv("DATA_PATH")
 	if dataPath == "" {
-		dataPath = "./data/"
+		dataPath = ""
 	}
 
 	filePath := filepath.Join(dataPath, filename)
