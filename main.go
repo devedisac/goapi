@@ -46,7 +46,7 @@ func main() {
 	articlesHandler := handlers.NewArticlesHandler()
 
 	// Route - Utiliser l'instance du handler
-	router.GET("/api/articlesdeep", articlesHandler.GetArticlesDeep)
+	router.GET("/goapi/articlesdeep", articlesHandler.GetArticlesDeep)
 	// Ou sans /api
 	// router.GET("/articlesdeep", articlesHandler.GetArticlesDeep)
 
