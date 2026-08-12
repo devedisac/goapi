@@ -195,8 +195,10 @@ func (h *ArticlesHandler) addArticleToStructure(
 		CodePole:        nullStringToString(article.CodePole),
 		Imagename:       nullStringToString(article.Imagename),
 		PhotoName:       nullStringToString(article.PhotoName),
-		Promo:           getPromoValue(prixPromo[codebarre]),
+		Promo:           nullBoolToString(article.Promo),
 		Volume:          getVolumeValue(article.Volume),
+		Calcprart:       nullStringToString(article.Calcprart),
+		Pim:             nullBoolToString(article.Pim),
 		Stock:           convertToMapString(stock[codebarre]),
 		Repart:          convertToMapString(repart[codebarre]),
 		PrixPromo:       getPromoValue(prixPromo[codebarre]),
@@ -290,6 +292,15 @@ func getDimensionValue(dim sql.NullString) interface{} {
 		return dim.String
 	}
 	return nil
+}
+func nullBoolToString(nb sql.NullBool) string {
+	if nb.Valid {
+		if nb.Bool {
+			return "true"
+		}
+		return "false"
+	}
+	return ""
 }
 
 func getVolumeValue(vol sql.NullString) interface{} {

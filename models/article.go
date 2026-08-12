@@ -35,8 +35,10 @@ type Article struct {
 	CodePole        sql.NullString `json:"code_pole"`
 	Imagename       sql.NullString `json:"imagename"`
 	PhotoName       sql.NullString `json:"photo_name"`
-	Promo           sql.NullString `json:"promo"`
+	Promo           sql.NullBool   `json:"promo"`
 	Volume          sql.NullString `json:"volume"`
+	Calcprart       sql.NullString `json:"Calcprart"`
+	Pim             sql.NullBool   `json:"Pim"`
 }
 
 // Helper pour convertir sql.NullString en string
@@ -82,6 +84,8 @@ type ArticleData struct {
 	PhotoName       string            `json:"photo_name"`
 	Promo           interface{}       `json:"promo"`
 	Volume          interface{}       `json:"volume"`
+	Calcprart       string            `json:"calcprart"`
+	Pim             interface{}       `json:"pim"`
 	Stock           map[string]string `json:"stock"`
 	Repart          map[string]string `json:"repart"`
 	PrixPromo       string            `json:"prix_promo"`

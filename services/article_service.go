@@ -54,7 +54,9 @@ func (s *ArticleService) GetArticles(
             imagename,
             photo_name,
             promo,
-            volume
+            volume,
+			calcprart,
+			pim
         FROM get_articles_filtered(
             $1, $2, $3, $4, $5, $6, $7, $8
         )
@@ -117,6 +119,8 @@ func (s *ArticleService) GetArticles(
 			&article.PhotoName,
 			&article.Promo,
 			&article.Volume,
+			&article.Calcprart,
+			&article.Pim,
 		)
 		if err != nil {
 			return nil, fmt.Errorf("erreur lors du scan de la ligne: %w", err)
