@@ -56,7 +56,8 @@ func (s *ArticleService) GetArticles(
             promo,
             volume,
 			calcprart,
-			pim
+			pim,
+			ga_comptaarticle
         FROM get_articles_filtered(
             $1, $2, $3, $4, $5, $6, $7, $8
         )
@@ -121,6 +122,7 @@ func (s *ArticleService) GetArticles(
 			&article.Volume,
 			&article.Calcprart,
 			&article.Pim,
+			&article.Ga_comptaarticle,
 		)
 		if err != nil {
 			return nil, fmt.Errorf("erreur lors du scan de la ligne: %w", err)
