@@ -32,6 +32,7 @@ type Article struct {
 	Date             sql.NullString `json:"date"`
 	Collection       sql.NullString `json:"collection"`
 	Acheteur         sql.NullString `json:"acheteur"`
+	Code_acheteur    sql.NullString `json:"code_acheteur"`
 	CodePole         sql.NullString `json:"code_pole"`
 	Imagename        sql.NullString `json:"imagename"`
 	PhotoName        sql.NullString `json:"photo_name"`
@@ -80,6 +81,7 @@ type ArticleData struct {
 	Date             string            `json:"date"`
 	Collection       string            `json:"collection"`
 	Acheteur         string            `json:"acheteur"`
+	Code_acheteur    string            `json:"code_acheteur"`
 	CodePole         string            `json:"code_pole"`
 	Imagename        string            `json:"imagename"`
 	PhotoName        string            `json:"photo_name"`

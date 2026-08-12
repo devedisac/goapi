@@ -192,6 +192,7 @@ func (h *ArticlesHandler) addArticleToStructure(
 		Date:             nullStringToString(article.Date),
 		Collection:       nullStringToString(article.Collection),
 		Acheteur:         nullStringToString(article.Acheteur),
+		Code_acheteur:    nullStringToString(article.Code_acheteur),
 		CodePole:         nullStringToString(article.CodePole),
 		Imagename:        nullStringToString(article.Imagename),
 		PhotoName:        nullStringToString(article.PhotoName),
