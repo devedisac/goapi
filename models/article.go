@@ -124,9 +124,11 @@ type EAN13Metadata struct {
 }
 
 type ArticlesResponse struct {
-	Articles     map[string]map[string]map[string]map[string]ArticleData `json:"articles"`
-	ColorsToAdd  []ColorMetadata                                         `json:"colorsToAddTab"`
-	TaillesToAdd []TailleMetadata                                        `json:"taillesToAddTab"`
-	CouleursTab  []string                                                `json:"couleursTab"`
-	Ean13Tab     []EAN13Metadata                                         `json:"ean13Tab"`
+	Articles          map[string]map[string]map[string]map[string]ArticleData `json:"articles"`
+	ColorsToAdd       []ColorMetadata                                         `json:"colorsToAddTab"`
+	TaillesToAdd      []TailleMetadata                                        `json:"taillesToAddTab"`
+	CouleursTab       []string                                                `json:"couleursTab"`
+	Ean13Tab          []EAN13Metadata                                         `json:"ean13Tab"`
+	TotalArticles     int                                                     `json:"totalArticles"`
+	TotalCodeArticles int                                                     `json:"totalCodeArticles"`
 }

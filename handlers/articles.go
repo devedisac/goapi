@@ -95,21 +95,25 @@ func (h *ArticlesHandler) processArticles(
 ) models.ArticlesResponse {
 
 	result := models.ArticlesResponse{
-		Articles:     make(map[string]map[string]map[string]map[string]models.ArticleData),
-		ColorsToAdd:  []models.ColorMetadata{},
-		TaillesToAdd: []models.TailleMetadata{},
-		CouleursTab:  []string{},
-		Ean13Tab:     []models.EAN13Metadata{},
+		Articles:          make(map[string]map[string]map[string]map[string]models.ArticleData),
+		ColorsToAdd:       []models.ColorMetadata{},
+		TaillesToAdd:      []models.TailleMetadata{},
+		CouleursTab:       []string{},
+		Ean13Tab:          []models.EAN13Metadata{},
+		TotalArticles:     0,
+		TotalCodeArticles: 0,
 	}
 
 	colorsSet := make(map[string]bool)
 	taillesSet := make(map[string]bool)
 	ean13Set := make(map[string]bool)
+	totalArticles := 0 // Compteur local
+	uniqueCodeArticle := make(map[string]bool)
 
 	for _, article := range articles {
 		// Convertir les sql.NullString en string
 		codebarre := nullStringToString(article.Codebarre)
-
+		codeArticle := nullStringToString(article.ReferenceY2)
 		// Vérifier le stock
 		if enStock == "true" {
 			stockValue := utils.GetSumStock(stock[codebarre], monStock, depot)
@@ -136,6 +140,10 @@ func (h *ArticlesHandler) processArticles(
 		// Ajouter l'article
 		h.addArticleToStructure(&result, article, stock, repart, prixPromo)
 		h.addToMetadata(&result, article, colorsSet, taillesSet, ean13Set)
+		totalArticles++ // Incrémenter le compteur
+		if !uniqueCodeArticle[codeArticle] {
+			uniqueCodeArticle[codeArticle] = true
+		}
 	}
 
 	// Filtrer couleursTab
@@ -146,6 +154,8 @@ func (h *ArticlesHandler) processArticles(
 		}
 	}
 	result.CouleursTab = couleursTab
+	result.TotalArticles = totalArticles // Assigner le total
+	result.TotalCodeArticles = len(uniqueCodeArticle)
 
 	return result
 }
