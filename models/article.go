@@ -41,6 +41,7 @@ type Article struct {
 	Calcprart        sql.NullString `json:"Calcprart"`
 	Pim              sql.NullBool   `json:"Pim"`
 	Ga_comptaarticle sql.NullString `json:"Ga_comptaarticle"`
+	Alerte           sql.NullString `json:"alerte"`
 }
 
 // Helper pour convertir sql.NullString en string
@@ -90,6 +91,7 @@ type ArticleData struct {
 	Calcprart        string            `json:"calcprart"`
 	Pim              interface{}       `json:"pim"`
 	Ga_comptaarticle string            `json:"ga_comptaarticle"`
+	Alerte           string            `json:"alerte"` // « username-niveau-description », vide si aucune alerte
 	Stock            map[string]string `json:"stock"`
 	Repart           map[string]string `json:"repart"`
 	PrixPromo        string            `json:"prix_promo"`

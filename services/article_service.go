@@ -19,7 +19,9 @@ func (s *ArticleService) GetArticles(
 ) ([]models.Article, error) {
 
 	// Requête pour sélectionner toutes les colonnes nécessaires
+	// alerte n'est pas renvoyée par get_articles_filtered : jointure sur la clé primaire de articles (codebarre)
 	query := `
+        SELECT g.*, a.alerte FROM (
         SELECT 
             reference_y2,
             designation,
@@ -62,6 +64,8 @@ func (s *ArticleService) GetArticles(
         FROM get_articles_filtered(
             $1, $2, $3, $4, $5, $6, $7, $8
         )
+        ) g
+        LEFT JOIN articles a ON a.codebarre = g.codebarre
     `
 
 	params := []interface{}{
@@ -125,6 +129,7 @@ func (s *ArticleService) GetArticles(
 			&article.Calcprart,
 			&article.Pim,
 			&article.Ga_comptaarticle,
+			&article.Alerte,
 		)
 		if err != nil {
 			return nil, fmt.Errorf("erreur lors du scan de la ligne: %w", err)

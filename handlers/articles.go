@@ -211,6 +211,7 @@ func (h *ArticlesHandler) addArticleToStructure(
 		Calcprart:        nullStringToString(article.Calcprart),
 		Pim:              nullBoolToString(article.Pim),
 		Ga_comptaarticle: nullStringToString(article.Ga_comptaarticle),
+		Alerte:           nullStringToString(article.Alerte),
 		Stock:            convertToMapString(stock[codebarre]),
 		Repart:           convertToMapString(repart[codebarre]),
 		PrixPromo:        getPromoValue(prixPromo[codebarre]),
