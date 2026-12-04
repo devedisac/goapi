@@ -35,6 +35,7 @@ func (h *ArticlesHandler) GetArticlesDeep(c *gin.Context) {
 	sousfamilles := c.Query("sousfamilles")
 	collections := c.Query("collections")
 	promo := c.Query("promo")
+	alerte := c.Query("alerte") // "true" : seulement les articles avec une alerte
 	typePromo := c.Query("type_promo")
 	depot := c.Query("depot")
 	enStock := c.Query("enStock")
@@ -62,7 +63,7 @@ func (h *ArticlesHandler) GetArticlesDeep(c *gin.Context) {
 	// Récupérer les articles
 	articles, err := h.articleService.GetArticles(
 		c.Request.Context(),
-		reference, marques, themes, rayons, familles, sousfamilles, collections, promo,
+		reference, marques, themes, rayons, familles, sousfamilles, collections, promo, alerte,
 	)
 	if err != nil {
 		fmt.Printf("❌ Erreur dans la récupération des articles: %v\n", err)

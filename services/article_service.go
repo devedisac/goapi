@@ -15,13 +15,12 @@ func NewArticleService() *ArticleService {
 
 func (s *ArticleService) GetArticles(
 	ctx context.Context,
-	reference, marques, themes, rayons, familles, sousfamilles, collections, promo string,
+	reference, marques, themes, rayons, familles, sousfamilles, collections, promo, alerte string,
 ) ([]models.Article, error) {
 
 	// Requête pour sélectionner toutes les colonnes nécessaires
-	// alerte n'est pas renvoyée par get_articles_filtered : jointure sur la clé primaire de articles (codebarre)
+	// alerte et p_alerte ($9) : version de get_articles_filtered de goapi/sql/get_articles_filtered.sql
 	query := `
-        SELECT g.*, a.alerte FROM (
         SELECT 
             reference_y2,
             designation,
@@ -60,12 +59,11 @@ func (s *ArticleService) GetArticles(
             volume,
 			calcprart,
 			pim,
-			ga_comptaarticle
+			ga_comptaarticle,
+			alerte
         FROM get_articles_filtered(
-            $1, $2, $3, $4, $5, $6, $7, $8
+            $1, $2, $3, $4, $5, $6, $7, $8, $9
         )
-        ) g
-        LEFT JOIN articles a ON a.codebarre = g.codebarre
     `
 
 	params := []interface{}{
@@ -77,6 +75,7 @@ func (s *ArticleService) GetArticles(
 		nullIfEmpty(sousfamilles),
 		nullIfEmpty(collections),
 		nullIfEmpty(promo),
+		alerte == "true", // p_alerte : true = seulement les articles en alerte
 	}
 
 	fmt.Printf("Appel de la procédure get_articles_filtered avec paramètres: %v\n", params)
