@@ -123,20 +123,9 @@ func (h *ArticlesHandler) processArticles(
 			}
 		}
 
-		// Vérifier la promo
-		if promo == "true" {
-			if !hasPromo(prixPromo[codebarre]) {
-				continue
-			}
-		}
-
-		// Vérifier le type de promo
-		if typePromo != "" {
-			promoCode := getPromoCode(prixPromo[codebarre])
-			if !containsTypePromo(typePromo, promoCode) {
-				continue
-			}
-		}
+		// Promo et type de promo : plus de contrôle avec prixPromo.json.
+		// promo=true renvoie tous les articles promo=true de la base (filtre SQL) ;
+		// le front garde ceux réellement en promo (et du bon type) d'après les prix Cegid du jour.
 
 		// Ajouter l'article
 		h.addArticleToStructure(&result, article, stock, repart, prixPromo)
