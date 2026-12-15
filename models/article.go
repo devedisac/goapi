@@ -133,4 +133,5 @@ type ArticlesResponse struct {
 	Ean13Tab          []EAN13Metadata                                         `json:"ean13Tab"`
 	TotalArticles     int                                                     `json:"totalArticles"`
 	TotalCodeArticles int                                                     `json:"totalCodeArticles"`
+	CodesIntrouvables []string                                                `json:"codesIntrouvables,omitempty"` // recherche codebarres : codes absents de la base
 }

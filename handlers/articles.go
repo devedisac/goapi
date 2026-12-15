@@ -61,10 +61,26 @@ func (h *ArticlesHandler) GetArticlesDeep(c *gin.Context) {
 	}
 
 	// Récupérer les articles
-	articles, err := h.articleService.GetArticles(
-		c.Request.Context(),
-		reference, marques, themes, rayons, familles, sousfamilles, collections, promo, alerte,
-	)
+	// codebarres=111,222,… : recherche exacte d'une liste de codes-barres ou EAN13 (import de fichier),
+	// à la place des autres filtres de sélection. Les filtres stock (enStock, monStock) s'appliquent toujours.
+	var articles []models.Article
+	var codesIntrouvables []string
+	codes := listeCodes(c.Query("codebarres"))
+	if len(codes) > maxCodesBarres {
+		c.JSON(http.StatusBadRequest, gin.H{"error": fmt.Sprintf("Trop de codes-barres (%d, maximum %d)", len(codes), maxCodesBarres)})
+		return
+	}
+	if len(codes) > 0 {
+		articles, err = h.articleService.GetArticlesParCodes(c.Request.Context(), codes)
+		if err == nil {
+			codesIntrouvables = codesAbsents(codes, articles)
+		}
+	} else {
+		articles, err = h.articleService.GetArticles(
+			c.Request.Context(),
+			reference, marques, themes, rayons, familles, sousfamilles, collections, promo, alerte,
+		)
+	}
 	if err != nil {
 		fmt.Printf("❌ Erreur dans la récupération des articles: %v\n", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Erreur lors de la récupération des articles"})
@@ -73,17 +89,19 @@ func (h *ArticlesHandler) GetArticlesDeep(c *gin.Context) {
 
 	if len(articles) == 0 {
 		c.JSON(http.StatusOK, models.ArticlesResponse{
-			Articles:     make(map[string]map[string]map[string]map[string]models.ArticleData),
-			ColorsToAdd:  []models.ColorMetadata{},
-			TaillesToAdd: []models.TailleMetadata{},
-			CouleursTab:  []string{},
-			Ean13Tab:     []models.EAN13Metadata{},
+			Articles:          make(map[string]map[string]map[string]map[string]models.ArticleData),
+			ColorsToAdd:       []models.ColorMetadata{},
+			TaillesToAdd:      []models.TailleMetadata{},
+			CouleursTab:       []string{},
+			Ean13Tab:          []models.EAN13Metadata{},
+			CodesIntrouvables: codesIntrouvables,
 		})
 		return
 	}
 
 	// Traiter les articles
 	result := h.processArticles(articles, stock, repart, prixPromo, enStock, monStock, depot, promo, typePromo)
+	result.CodesIntrouvables = codesIntrouvables
 
 	c.JSON(http.StatusOK, result)
 	fmt.Println("✅ Articles envoyés avec succès")
@@ -434,4 +452,38 @@ func isValidCodeCouleur(code string) bool {
 		}
 	}
 	return true
+}
+
+// Nombre maximum de codes-barres par appel (paramètre codebarres, dans l'URL : le front envoie des lots de 300)
+const maxCodesBarres = 500
+
+// listeCodes : "111, 222,,111" -> ["111", "222"] (espaces retirés, vides et doublons ignorés)
+func listeCodes(valeur string) []string {
+	var codes []string
+	vus := make(map[string]bool)
+	for _, code := range strings.Split(valeur, ",") {
+		code = strings.TrimSpace(code)
+		if code == "" || vus[code] {
+			continue
+		}
+		vus[code] = true
+		codes = append(codes, code)
+	}
+	return codes
+}
+
+// codesAbsents : codes demandés qui ne sont ni un code-barres ni un EAN13 des articles trouvés
+func codesAbsents(codes []string, articles []models.Article) []string {
+	trouves := make(map[string]bool)
+	for _, a := range articles {
+		trouves[nullStringToString(a.Codebarre)] = true
+		trouves[nullStringToString(a.Ean13Y2)] = true
+	}
+	absents := []string{}
+	for _, code := range codes {
+		if !trouves[code] {
+			absents = append(absents, code)
+		}
+	}
+	return absents
 }
